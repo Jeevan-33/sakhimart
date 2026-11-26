@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SakhiMart · Shared storefront for women-led businesses</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--mar:#8C1D2F;--gol:#E8B04B;--ink:#2B1418;--pri:#8C1D2F;
+--bg:#F8F5F2;--sf:#FFFFFF;--tx:#1F1A1C;--mu:#6A5F63;--bd:#E4DDD8;--pk:#F7DDE1;--pkt:#8C1D2F;--gr:#E2F4E8;--grt:#1B6B3A;--or:#FDEBD0;--ort:#8A4B00;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--pri:#A8243A;--bg:#150E11;--sf:#211619;--tx:#F5EDEE;--mu:#B9A9AE;--bd:#3A2A2F;--pk:#4A1B26;--pkt:#FFB3C0;--gr:#16382A;--grt:#8FE0AE;--or:#4A3414;--ort:#FFC878}}
+:root[data-theme="dark"]{--pri:#A8243A;--bg:#150E11;--sf:#211619;--tx:#F5EDEE;--mu:#B9A9AE;--bd:#3A2A2F;--pk:#4A1B26;--pkt:#FFB3C0;--gr:#16382A;--grt:#8FE0AE;--or:#4A3414;--ort:#FFC878}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--tx);overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--sf);z-index:30}
+button{font:inherit;cursor:pointer;border:0;color:inherit;background:none}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--sf);border-bottom:1px solid var(--bd);display:flex;align-items:center;gap:16px;padding:12px clamp(16px,4vw,48px);flex-wrap:wrap}
+.logo{font-weight:700;font-size:22px;color:var(--pri)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .logo{color:#FFB3C0}}
+.loc{background:var(--pk);color:var(--pkt);border-radius:12px;padding:6px 14px;font-size:11px;line-height:1.3}
+.loc b{display:block;font-size:14px;font-weight:600}
+.search{flex:1;min-width:220px;display:flex;align-items:center;gap:10px;background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:0 16px;height:44px;color:var(--mu)}
+.search input{border:0;outline:0;background:transparent;flex:1;font:inherit;font-size:14px;color:var(--tx);min-width:0}
+.search input::placeholder{color:var(--mu)}
+.nav{display:flex;gap:20px;font-size:14px;font-weight:500;color:var(--tx)}
+.cartbtn{background:var(--gol);color:var(--ink);border-radius:10px;padding:10px 18px;font-weight:600;font-size:14px}
+main{padding:24px clamp(16px,4vw,48px) 140px;display:flex;flex-direction:column;gap:32px;max-width:1360px;margin:0 auto}
+.hero{display:grid;grid-template-columns:2fr 1fr;gap:16px}
+.big{background:var(--mar);color:#fff;border-radius:24px;padding:40px;position:relative;overflow:hidden;min-height:290px;display:flex;flex-direction:column;gap:14px;align-items:flex-start;justify-content:center}
+.big>*{position:relative;z-index:2}.big .c1,.big .mini{position:absolute;z-index:1}
+.c1{width:360px;height:360px;border-radius:50%;background:rgba(255,255,255,.07);right:-70px;top:-90px}
+.mini{width:128px;border-radius:14px;background:#fff;padding:6px;box-shadow:0 8px 24px rgba(0,0,0,.18);overflow:hidden}
+.mini svg{display:block;width:100%;border-radius:9px}
+.m1{right:230px;top:50px}.m2{right:80px;top:110px}.m3{right:20px;top:20px}
+.tags{display:flex;gap:8px;flex-wrap:wrap}.tags span{background:rgba(255,255,255,.16);font-size:11px;font-weight:500;padding:5px 12px;border-radius:99px}
+.big h1{margin:0;font-weight:700;font-size:clamp(30px,4.2vw,44px);line-height:1.1;max-width:560px}
+.big p{margin:0;font-size:16px;max-width:420px;opacity:.92}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.cta{background:var(--gol);color:var(--ink);font-weight:600;border-radius:10px;padding:12px 22px;font-size:15px}
+.ghost{border:1px solid rgba(255,255,255,.6);color:#fff;font-weight:600;border-radius:10px;padding:12px 22px;font-size:15px}
+.side{display:grid;gap:16px}
+.sm{border-radius:20px;padding:22px 24px;display:flex;flex-direction:column;gap:8px;align-items:flex-start;justify-content:center;min-height:137px;position:relative;overflow:hidden}
+.sm small{font-weight:600;font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
+.sm h3{margin:0;font-weight:700;font-size:20px;line-height:1.2;max-width:230px}
+.sm button{font-weight:600;font-size:13px;padding:7px 14px;border-radius:99px;border:1px solid currentColor}
+.s1{background:#F5E6C4;color:#5A3A00}.s2{background:var(--pk);color:var(--pkt)}
+.trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.trust div{background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:14px 18px}
+.trust b{display:block;font-size:14px;font-weight:600}.trust span{font-size:13px;color:var(--mu)}
+h2{margin:0;font-weight:700;font-size:22px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+h2 .pill{background:var(--gr);color:var(--grt);font-size:11px;font-weight:600;padding:3px 10px;border-radius:99px}
+h2 a{margin-left:auto;font-size:14px;color:var(--pri);font-weight:600;text-decoration:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) h2 a{color:#FFB3C0}}
+.cats{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(92px,1fr);gap:10px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none}
+.cat{display:flex;flex-direction:column;align-items:center;gap:8px;font-weight:500;font-size:13px;text-align:center;color:var(--tx)}
+.cat svg{width:76px;height:76px;border-radius:50%;transition:transform .2s}.cat:hover svg{transform:scale(1.06)}
+.row{display:grid;grid-auto-flow:column;grid-auto-columns:224px;gap:16px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px 4px 14px}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:16px;overflow:hidden;scroll-snap-align:start;display:flex;flex-direction:column;transition:box-shadow .2s,transform .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(60,20,30,.12)}
+.art{position:relative}.art svg{display:block;width:100%}
+.off,.stk{position:absolute;left:10px;font-size:11px;font-weight:600;padding:3px 8px}
+.off{top:10px;background:var(--mar);color:#fff;border-radius:6px}
+.stk{bottom:10px;background:var(--gr);color:var(--grt);border-radius:99px;font-size:10px}.stk.low{background:var(--or);color:var(--ort)}
+.cb{padding:12px;display:flex;flex-direction:column;gap:3px;flex:1}
+.cb h3{margin:0;font-weight:600;font-size:14px;line-height:1.25;min-height:35px}
+.q,.sl{margin:0;font-size:12px}.q{color:var(--mu)}.sl{color:var(--mu)}
+.pr{display:flex;align-items:center;justify-content:space-between;margin-top:6px;gap:8px}
+.pr b{font-weight:700;font-size:16px;display:block}.pr s{font-size:12px;color:var(--mu)}
+.add{border:1.5px solid var(--pri);color:var(--pri);border-radius:10px;padding:7px 20px;font-weight:600;font-size:13px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .add{color:#FFB3C0;border-color:#FFB3C0}}
+.add:hover{background:var(--pk)}
+.step{display:flex;align-items:center;gap:2px;background:var(--pri);color:#fff;border-radius:10px;font-weight:600}
+.step button{color:#fff;width:34px;height:34px;font-size:18px}.step button:disabled{opacity:.4;cursor:not-allowed}.step span{min-width:18px;text-align:center}
+.mg{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-top:14px}
+.mk{background:var(--sf);border:1px solid var(--bd);border-radius:16px;padding:18px 14px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.av{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:26px;color:var(--mar)}
+.mk b{font-size:15px;font-weight:600}.mk small{color:var(--mu);font-size:12px}.mk .v{background:var(--gr);color:var(--grt);font-weight:600;font-size:11px;padding:3px 10px;border-radius:99px}
+footer{background:var(--mar);color:#fff;padding:32px clamp(16px,4vw,48px);display:flex;flex-direction:column;gap:6px;font-size:14px}
+footer b{font-size:22px}
+.bar{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translate(-50%,160%);width:min(520px,calc(100% - 32px));background:var(--mar);color:#fff;border-radius:16px;padding:12px 12px 12px 20px;display:flex;align-items:center;gap:14px;box-shadow:0 12px 32px rgba(40,10,20,.35);transition:transform .35s cubic-bezier(.2,1.1,.4,1);z-index:25}
+.bar.on{transform:translate(-50%,0)}
+.bar small{display:block;font-size:12px;opacity:.85}.bar b{font-size:17px;font-weight:700}
+.bar button{margin-left:auto;background:var(--gol);color:var(--ink);font-weight:600;border-radius:10px;padding:10px 18px}
+@media (max-width:860px){.hero{grid-template-columns:1fr}.mini{display:none}.big{padding:28px}.loc,.nav{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">SakhiMart</div>
+  <div class="loc">Ships from sellers · 2–4 days<b>Deliver to [Your area] ⌄</b></div>
+  <label class="search"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="q" placeholder="Search products or sellers" aria-label="Search products"></label>
+  <nav class="nav"><span>Sell with us</span><span>My orders</span><span>Sign in</span></nav>
+  <button class="cartbtn" id="hc">Cart (<span id="hn">0</span>)</button>
+</header>
+<main>
+  <section class="hero">
+    <div class="big">
+      <i class="c1"></i>
+      <div class="mini m1" id="m1"></div><div class="mini m2" id="m2"></div><div class="mini m3" id="m3"></div>
+      <div class="tags"><span>Live stock updates</span><span>Shops opened only by Aadhaar-verified women owners</span></div>
+      <h1>One storefront for women-led small businesses</h1>
+      <p>Buy from many sellers in one order, see real-time availability, and track every parcel.</p>
+      <div class="btns"><button class="cta" onclick="document.getElementById('t').scrollIntoView()">Shop now</button><button class="ghost">Open your shop</button></div>
+    </div>
+    <div class="side">
+      <div class="sm s1"><small>Featured</small><h3>Home-made pickles and snacks</h3><button>Order now</button></div>
+      <div class="sm s2"><small>Featured</small><h3>Handloom week: textiles</h3><button>Explore</button></div>
+    </div>
+  </section>
+  <section class="trust">
+    <div><b>Live stock</b><span>See exactly what is in stock right now</span></div>
+    <div><b>One checkout, many sellers</b><span>Buy from several shops in a single order</span></div>
+    <div><b>Track every parcel</b><span>Each seller’s order has its own live status</span></div>
+  </section>
+  <section><h2>Shop by category</h2><div class="cats" id="cats" style="margin-top:12px"></div></section>
+  <section id="t"><h2>Trending today <span class="pill">Live stock</span><a href="#">See all ›</a></h2><div class="row" id="r1" style="margin-top:12px"></div></section>
+  <section><h2>Top women-led shops <a href="#">See all ›</a></h2><div class="mg" id="mg"></div></section>
+  <section><h2>Home-made and fresh <span class="pill">New</span><a href="#">See all ›</a></h2><div class="row" id="r2" style="margin-top:12px"></div></section>
+</main>
+<footer><b>SakhiMart</b><span>A shared storefront for women-led small businesses. Prototype with sample data.</span></footer>
+<div class="bar" id="bar" role="status"><div><small id="bs">0 items</small><b id="bt">₹0</b></div><button>View cart ›</button></div>
+<script>
+const M='#8C1D2F',G='#E8B04B',D='#3B2A2F',W='#FFFFFF';
+const P=[
+{id:1,n:'Jute storage basket',q:'1 pc · 30 cm',s:'Asha Crafts',pr:449,mrp:499,st:12,k:1,bg:'#F7D8B5',bo:M},
+{id:2,n:'Mango pickle',q:'500 g jar',s:'Amma’s Kitchen',pr:199,mrp:229,st:30,k:0,bg:'#D9E8C9',bo:M},
+{id:3,n:'Block-print cotton kurta',q:'M · L · XL',s:'Rangoli Textiles',pr:1299,mrp:1599,st:3,k:3,bg:'#E8CFE6',bo:M},
+{id:4,n:'Silver-tone jhumka earrings',q:'1 pair',s:'Meera Jewels',pr:599,mrp:699,st:18,k:4,bg:'#CFE3EA',bo:M},
+{id:5,n:'Soy wax candle set',q:'Pack of 3',s:'Glow Studio',pr:349,mrp:399,st:9,k:5,bg:'#F5E1A4',bo:M},
+{id:6,n:'Millet cookies',q:'Box of 12',s:'Amma’s Kitchen',pr:249,mrp:299,st:22,k:3,bg:'#F3CBD3',bo:G},
+{id:7,n:'Neem and aloe face oil',q:'100 ml',s:'Prakriti Care',pr:279,mrp:329,st:3,k:2,bg:'#E6D2C0',bo:M},
+{id:8,n:'Terracotta wall planter',q:'1 pc',s:'Asha Crafts',pr:329,mrp:379,st:7,k:0,bg:'#D5D9F0',bo:M},
+{id:9,n:'Rose gulkand jar',q:'250 g',s:'Amma’s Kitchen',pr:179,mrp:209,st:15,k:0,bg:'#F3CBD3',bo:M},
+{id:10,n:'Hand-poured soap trio',q:'Pack of 3',s:'Glow Studio',pr:259,mrp:299,st:11,k:3,bg:'#D9E8C9',bo:G}];
+const sp=(x,y,r,c)=>`<path d="M${x} ${y-r}Q${x} ${y} ${x+r} ${y}Q${x} ${y} ${x} ${y+r}Q${x} ${y} ${x-r} ${y}Q${x} ${y} ${x} ${y-r}Z" fill="${c}"/>`;
+function art(p){const{k,bo,bg}=p;let s='';
+if(k==0)s=`<rect x="80" y="62" width="64" height="62" rx="14" fill="${bo}"/><rect x="87" y="42" width="50" height="22" rx="6" fill="${D}"/><rect x="91" y="80" width="42" height="26" rx="6" fill="${W}"/>`;
+if(k==1)s=`<path d="M84 66a28 28 0 0 1 56 0" fill="none" stroke="${D}" stroke-width="5"/><rect x="66" y="66" width="92" height="54" rx="18" fill="${G}"/><path d="M86 72v42M112 72v42M138 72v42" stroke="${W}" stroke-width="5" opacity=".8"/>`;
+if(k==2)s=`<rect x="93" y="56" width="38" height="68" rx="12" fill="${bo}"/><rect x="104" y="36" width="16" height="22" rx="4" fill="${bo}"/><rect x="101" y="28" width="22" height="10" rx="3" fill="${D}"/><rect x="99" y="82" width="26" height="22" rx="5" fill="${W}"/>`;
+if(k==3)s=`<rect x="68" y="48" width="88" height="68" rx="10" fill="${bo}"/><rect x="105" y="48" width="14" height="68" fill="${W}" opacity=".85"/><rect x="68" y="76" width="88" height="12" fill="${W}" opacity=".85"/>`;
+if(k==4)s=`<circle cx="92" cy="86" r="17" fill="${G}"/><circle cx="134" cy="86" r="17" fill="${G}"/>${sp(92,52,13,M)}${sp(134,52,13,M)}`;
+if(k==5)s=`<rect x="88" y="66" width="48" height="56" rx="8" fill="${bo}"/><rect x="110" y="48" width="4" height="16" rx="2" fill="${D}"/><ellipse cx="112" cy="40" rx="8" ry="12" fill="${G}"/>`;
+return `<svg viewBox="0 0 224 152" role="img" aria-label="${p.n}"><rect width="224" height="152" fill="${bg}"/><circle cx="112" cy="76" r="62" fill="#fff" opacity=".5"/>${s}</svg>`}
+const cart={};const rp=n=>'₹'+n.toLocaleString('en-IN');
+function ctl(p){const n=cart[p.id]||0;return n?`<div class="step"><button data-a="-" data-id="${p.id}" aria-label="Remove one">−</button><span>${n}</span><button data-a="+" data-id="${p.id}" aria-label="Add one" ${n>=p.st?'disabled':''}>+</button></div>`:`<button class="add" data-a="+" data-id="${p.id}">ADD</button>`}
+function card(p){const off=Math.round((1-p.pr/p.mrp)*100);return `<article class="card"><div class="art">${art(p)}<span class="off">${off}% OFF</span><span class="stk ${p.st<=3?'low':''}">${p.st<=3?'Only '+p.st+' left':'In stock · '+p.st+' left'}</span></div><div class="cb"><h3>${p.n}</h3><p class="q">${p.q}</p><p class="sl">by ${p.s}</p><div class="pr"><div><b>${rp(p.pr)}</b><s>${rp(p.mrp)}</s></div><div id="c${p.id}">${ctl(p)}</div></div></div></article>`}
+const q=document.getElementById('q');
+function render(){const t=q.value.trim().toLowerCase();const f=P.filter(p=>!t||(p.n+p.s).toLowerCase().includes(t));
+ document.getElementById('r1').innerHTML=f.filter(p=>p.id<=5).map(card).join('');document.getElementById('r2').innerHTML=f.filter(p=>p.id>5).map(card).join('');}
+function totals(){let n=0,t=0;const sl=new Set();P.forEach(p=>{const c=cart[p.id]||0;if(c){n+=c;t+=c*p.pr;sl.add(p.s)}});
+ document.getElementById('hn').textContent=n;document.getElementById('bs').textContent=n+(n==1?' item':' items')+' · '+sl.size+(sl.size==1?' seller':' sellers');document.getElementById('bt').textContent=rp(t);document.getElementById('bar').classList.toggle('on',n>0)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const id=+b.dataset.id,p=P.find(x=>x.id===id);const n=(cart[id]||0)+(b.dataset.a=='+'?1:-1);
+ cart[id]=Math.max(0,Math.min(n,p.st));document.querySelectorAll('#c'+id).forEach(el=>el.innerHTML=ctl(p));totals()});
+q.addEventListener('input',render);
+[[1,0],[2,3],[3,4]].forEach(([i,k])=>{document.getElementById('m'+i).innerHTML=art(P[k])});
+const CT=[['Handmade crafts','#F7D8B5',0],['Home-made food','#D9E8C9',1],['Textiles','#E8CFE6',2],['Jewellery','#CFE3EA',1],['Home décor','#F5E1A4',0],['Beauty','#F3CBD3',2],['Gifting','#E6D2C0',1],['Pickles','#D9E8C9',0],['Snacks','#D5D9F0',2],['Festive','#F3CBD3',1]];
+document.getElementById('cats').innerHTML=CT.map(([l,bg,s])=>`<button class="cat"><svg viewBox="0 0 76 76" aria-hidden="true"><rect width="76" height="76" fill="${bg}"/>${s==0?`<rect x="23" y="21" width="30" height="34" rx="9" fill="${M}"/>`:s==1?`<circle cx="38" cy="38" r="17" fill="${M}"/>`:sp(38,38,23,M)}</svg><span>${l}</span></button>`).join('');
+const MK=[['Asha Crafts','Handmade crafts','#F7D8B5'],['Amma’s Kitchen','Home-made food','#D9E8C9'],['Meera Jewels','Jewellery','#CFE3EA'],['Rangoli Textiles','Textiles','#E8CFE6'],['Glow Studio','Candles and soaps','#F5E1A4']];
+document.getElementById('mg').innerHTML=MK.map(([n,t,c])=>`<div class="mk"><div class="av" style="background:${c}">${n[0]}</div><b>${n}</b><small>${t}</small><span class="v">✓ Aadhaar-verified</span></div>`).join('');
+render();totals();
+</script>
+</body>
+</html>
