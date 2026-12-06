@@ -1,6 +1,10 @@
 import { useCallback, useEffect, useState } from 'react';
 import Header from '../../components/Header.jsx';
 import api, { errorText } from '../../api/axios.js';
+import { rupee } from '../../constants.js';
+import AdminOrders from '../../components/admin/AdminOrders.jsx';
+import AdminReports from '../../components/admin/AdminReports.jsx';
+import AdminModeration from '../../components/admin/AdminModeration.jsx';
 
 const STATUS_PILL = { pending: 'info', approved: 'ok', rejected: 'bad', suspended: 'warn' };
 
@@ -10,6 +14,7 @@ export default function AdminDashboard() {
   const [reviews, setReviews] = useState([]);
   const [filter, setFilter] = useState('pending');
   const [error, setError] = useState('');
+  const [tab, setTab] = useState('approvals');
 
   const load = useCallback(async () => {
     try {
@@ -46,8 +51,18 @@ export default function AdminDashboard() {
           <div className="card"><span>Active shops</span><b className="big">{summary?.activeShops ?? '–'}</b></div>
           <div className="card"><span>Aadhaar reviews</span><b className="big">{summary?.reviewRequests ?? '–'}</b></div>
           <div className="card"><span>Products</span><b className="big">{summary?.products ?? '–'}</b></div>
+          <div className="card"><span>Orders</span><b className="big">{summary?.totalOrders ?? '–'}</b></div>
+          <div className="card"><span>Customers</span><b className="big">{summary?.customers ?? '–'}</b></div>
+          <div className="card"><span>Revenue</span><b className="big">{summary ? rupee(summary.revenue) : '–'}</b></div>
         </div>
 
+        <div className="tabs" role="tablist">
+          {[['approvals', 'Seller approvals'], ['orders', 'Orders'], ['reports', 'Reports'], ['moderation', 'Moderation']].map(([id, label]) => (
+            <button key={id} role="tab" aria-selected={tab === id} className={tab === id ? 'tab on' : 'tab'} onClick={() => setTab(id)}>{label}</button>
+          ))}
+        </div>
+
+        {tab === 'approvals' && <>
         <div className="toolbar">
           <h2 className="sub">Seller shops</h2>
           <select aria-label="Filter shops" value={filter} onChange={(e) => setFilter(e.target.value)}>
@@ -96,6 +111,10 @@ export default function AdminDashboard() {
             </tbody>
           </table>
         </div>
+        </>}
+        {tab === 'orders' && <AdminOrders />}
+        {tab === 'reports' && <AdminReports />}
+        {tab === 'moderation' && <AdminModeration />}
       </main>
     </>
   );

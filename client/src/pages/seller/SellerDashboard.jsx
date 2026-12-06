@@ -3,6 +3,8 @@ import Header from '../../components/Header.jsx';
 import AadhaarFlow from '../../components/seller/AadhaarFlow.jsx';
 import ShopForm from '../../components/seller/ShopForm.jsx';
 import ProductManager from '../../components/seller/ProductManager.jsx';
+import SellerOrders from '../../components/seller/SellerOrders.jsx';
+import SellerStats from '../../components/seller/SellerStats.jsx';
 import api, { errorText } from '../../api/axios.js';
 import { useAuth } from '../../context/AuthContext.jsx';
 
@@ -10,6 +12,7 @@ export default function SellerDashboard() {
   const { user } = useAuth();
   const [data, setData] = useState(null); // { aadhaarStatus, shop }
   const [error, setError] = useState('');
+  const [tab, setTab] = useState('orders');
 
   const load = useCallback(() => {
     api.get('/shops/mine').then((r) => setData(r.data)).catch((e) => setError(errorText(e)));
@@ -36,7 +39,17 @@ export default function SellerDashboard() {
         </div>
       );
     } else if (shop.approvalStatus === 'approved') {
-      body = <ProductManager />;
+      body = (
+        <>
+          <SellerStats />
+          <div className="tabs" role="tablist">
+            {[['orders', 'Orders'], ['products', 'Products']].map(([id, label]) => (
+              <button key={id} role="tab" aria-selected={tab === id} className={tab === id ? 'tab on' : 'tab'} onClick={() => setTab(id)}>{label}</button>
+            ))}
+          </div>
+          {tab === 'orders' ? <SellerOrders /> : <ProductManager />}
+        </>
+      );
     } else {
       body = (
         <div className="card form">
