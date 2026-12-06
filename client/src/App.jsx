@@ -1,9 +1,10 @@
-import { Routes, Route, Navigate } from 'react-router-dom';
+import { Routes, Route } from 'react-router-dom';
 import Home from './pages/Home.jsx';
 import Login from './pages/Login.jsx';
 import Register from './pages/Register.jsx';
 import MyOrders from './pages/customer/MyOrders.jsx';
 import Cart from './pages/Cart.jsx';
+import NotFound from './pages/NotFound.jsx';
 import Product from './pages/Product.jsx';
 import SellerDashboard from './pages/seller/SellerDashboard.jsx';
 import AdminDashboard from './pages/admin/AdminDashboard.jsx';
@@ -20,7 +21,7 @@ export default function App() {
       <Route path="/customer" element={<ProtectedRoute role="customer"><MyOrders /></ProtectedRoute>} />
       <Route path="/seller" element={<ProtectedRoute role="seller"><SellerDashboard /></ProtectedRoute>} />
       <Route path="/admin" element={<ProtectedRoute role="admin"><AdminDashboard /></ProtectedRoute>} />
-      <Route path="*" element={<Navigate to="/" replace />} />
+      <Route path="*" element={<NotFound />} />
     </Routes>
   );
 }

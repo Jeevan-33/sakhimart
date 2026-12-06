@@ -19,6 +19,13 @@ export function AuthProvider({ children }) {
       .finally(() => setLoading(false));
   }, []);
 
+  // Signing in or out in another tab changes the saved token, so this tab reloads to match it
+  useEffect(() => {
+    const onStorage = (e) => { if (e.key === 'sakhimart_token') window.location.reload(); };
+    window.addEventListener('storage', onStorage);
+    return () => window.removeEventListener('storage', onStorage);
+  }, []);
+
   const save = (data) => {
     localStorage.setItem('sakhimart_token', data.token);
     setUser(data.user);

@@ -40,6 +40,7 @@ export default function Login() {
       <main className="page narrow">
         <h1 className="title">Sign in to SakhiMart</h1>
         <p className="muted">Three separate logins, each opening its own dashboard.</p>
+        {params.get('expired') && <p className="note" role="status">Your session ended. Please sign in again.</p>}
         <div className="tabs" role="tablist">
           {ROLES.map((r) => (
             <button key={r.id} role="tab" aria-selected={role === r.id} className={role === r.id ? 'tab on' : 'tab'} onClick={() => { setRole(r.id); setError(''); }}>
