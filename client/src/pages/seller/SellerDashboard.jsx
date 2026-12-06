@@ -4,6 +4,7 @@ import AadhaarFlow from '../../components/seller/AadhaarFlow.jsx';
 import ShopForm from '../../components/seller/ShopForm.jsx';
 import ProductManager from '../../components/seller/ProductManager.jsx';
 import SellerOrders from '../../components/seller/SellerOrders.jsx';
+import SellerStats from '../../components/seller/SellerStats.jsx';
 import api, { errorText } from '../../api/axios.js';
 import { useAuth } from '../../context/AuthContext.jsx';
 
@@ -40,6 +41,7 @@ export default function SellerDashboard() {
     } else if (shop.approvalStatus === 'approved') {
       body = (
         <>
+          <SellerStats />
           <div className="tabs" role="tablist">
             {[['orders', 'Orders'], ['products', 'Products']].map(([id, label]) => (
               <button key={id} role="tab" aria-selected={tab === id} className={tab === id ? 'tab on' : 'tab'} onClick={() => setTab(id)}>{label}</button>
