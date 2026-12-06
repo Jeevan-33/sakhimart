@@ -2,7 +2,8 @@ import { Routes, Route, Navigate } from 'react-router-dom';
 import Home from './pages/Home.jsx';
 import Login from './pages/Login.jsx';
 import Register from './pages/Register.jsx';
-import Dashboard from './pages/Dashboard.jsx';
+import MyOrders from './pages/customer/MyOrders.jsx';
+import Cart from './pages/Cart.jsx';
 import SellerDashboard from './pages/seller/SellerDashboard.jsx';
 import AdminDashboard from './pages/admin/AdminDashboard.jsx';
 import ProtectedRoute from './components/ProtectedRoute.jsx';
@@ -12,8 +13,9 @@ export default function App() {
     <Routes>
       <Route path="/" element={<Home />} />
       <Route path="/login" element={<Login />} />
+      <Route path="/cart" element={<Cart />} />
       <Route path="/register" element={<Register />} />
-      <Route path="/customer" element={<ProtectedRoute role="customer"><Dashboard role="customer" /></ProtectedRoute>} />
+      <Route path="/customer" element={<ProtectedRoute role="customer"><MyOrders /></ProtectedRoute>} />
       <Route path="/seller" element={<ProtectedRoute role="seller"><SellerDashboard /></ProtectedRoute>} />
       <Route path="/admin" element={<ProtectedRoute role="admin"><AdminDashboard /></ProtectedRoute>} />
       <Route path="*" element={<Navigate to="/" replace />} />
