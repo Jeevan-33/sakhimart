@@ -127,3 +127,13 @@ input[type='file'] { height: auto; padding: 8px; }
 .track li.done::before { background: var(--mar); }
 .track li.now::before { background: var(--gold); }
 .track li.done, .track li.now { color: var(--tx); font-weight: 600; }
+
+/* ---------- Product page ---------- */
+.bigimg { aspect-ratio: 4 / 3; background: #f1ebe6; border-radius: 16px; overflow: hidden; border: 1px solid var(--bd); }
+.bigimg img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.thumbbtn { border: 2px solid transparent; border-radius: 12px; padding: 0; background: none; cursor: pointer; }
+.thumbbtn.on { border-color: var(--mar); }
+.thumbbtn:focus-visible, .reportbtn:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.stars { color: var(--gold); letter-spacing: 2px; }
+.reportbtn { background: none; border: 0; padding: 4px 0; text-align: left; cursor: pointer; color: var(--mu); text-decoration: underline; font: 500 13px Inter, sans-serif; }
+.pbody h3 a:hover { text-decoration: underline; }

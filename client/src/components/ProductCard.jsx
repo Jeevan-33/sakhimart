@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { imgUrl } from '../api/axios.js';
 import { useCart } from '../context/CartContext.jsx';
 import { rupee } from '../constants.js';
@@ -22,15 +23,16 @@ export default function ProductCard({ p }) {
   return (
     <article className="pcard">
       <div className="pimg">
-        {p.images?.[0] && <img src={imgUrl(p.images[0])} alt={p.name} loading="lazy" />}
+        {p.images?.[0] && <Link to={`/product/${p._id}`}><img src={imgUrl(p.images[0])} alt={p.name} loading="lazy" /></Link>}
         {off > 0 && <span className="badge off">{off}% off</span>}
         <span className={`badge stock ${out ? 'out' : low ? 'low' : ''}`}>
           {out ? 'Out of stock' : low ? `Only ${p.stock} left` : `In stock · ${p.stock} left`}
         </span>
       </div>
       <div className="pbody">
-        <h3>{p.name}</h3>
+        <h3><Link to={`/product/${p._id}`}>{p.name}</Link></h3>
         <p className="muted">by {p.shop?.shopName}</p>
+        {p.ratingCount > 0 && <p className="muted">★ {p.ratingAvg} ({p.ratingCount})</p>}
         <div className="pprice">
           <div><b>{rupee(p.price)}</b>{off > 0 && <s>{rupee(p.mrp)}</s>}</div>
           {qtyOf(p._id) ? (
