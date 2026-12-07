@@ -1,13 +1,16 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
+import { useCart } from '../context/CartContext.jsx';
 
 export default function Header() {
   const { user, logout } = useAuth();
+  const { count } = useCart();
   const navigate = useNavigate();
   return (
     <header className="header">
       <Link to="/" className="logo">SakhiMart</Link>
       <span className="spacer" />
+      <Link to="/cart" className="link cartlink" aria-label={`Cart, ${count} items`}>Cart{count > 0 && <span className="badge">{count}</span>}</Link>
       {user ? (
         <>
           <Link to={`/${user.role}`} className="link">My dashboard</Link>

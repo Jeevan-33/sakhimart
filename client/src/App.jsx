@@ -5,6 +5,9 @@ import Register from './pages/Register.jsx';
 import Dashboard from './pages/Dashboard.jsx';
 import SellerDashboard from './pages/seller/SellerDashboard.jsx';
 import AdminDashboard from './pages/admin/AdminDashboard.jsx';
+import Cart from './pages/Cart.jsx';
+import Checkout from './pages/Checkout.jsx';
+import OrderTracking from './pages/orders/OrderTracking.jsx';
 import ProtectedRoute from './components/ProtectedRoute.jsx';
 
 export default function App() {
@@ -13,6 +16,9 @@ export default function App() {
       <Route path="/" element={<Home />} />
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
+      <Route path="/cart" element={<Cart />} />
+      <Route path="/checkout" element={<ProtectedRoute role="customer"><Checkout /></ProtectedRoute>} />
+      <Route path="/orders/:id" element={<ProtectedRoute role="customer"><OrderTracking /></ProtectedRoute>} />
       <Route path="/customer" element={<ProtectedRoute role="customer"><Dashboard role="customer" /></ProtectedRoute>} />
       <Route path="/seller" element={<ProtectedRoute role="seller"><SellerDashboard /></ProtectedRoute>} />
       <Route path="/admin" element={<ProtectedRoute role="admin"><AdminDashboard /></ProtectedRoute>} />
